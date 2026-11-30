@@ -12,7 +12,7 @@ const budgets = "budgets";
 
 export const useBudget = () => {
   const userId = useAuthStore((state) => state.user?.id);
-  return useQuery({ queryKey: [budgets, userId], queryFn: getMyBudget });
+  return useQuery({ queryKey: [budgets, userId], queryFn: getMyBudget, enabled: !!userId });
 };
 
 export const useSaveBudget = () => {

@@ -79,5 +79,7 @@ export const useAuthStore = create((set, get) => ({
   signOut: async () => {
     set({ user: null, session: null });
     try { await authApi.signOut(); } catch { /* 오프라인이어도 로컬 상태는 정리됨 */ }
+    // 브라우저에 저장된 항목 캐시도 비워요 (items.js 가 듣고 있어요)
+    try { window.dispatchEvent(new Event("gk-auth-change")); } catch { /* 무시 */ }
   },
 }));

@@ -68,7 +68,7 @@ export default function Layout() {
         onNavigate={(key) => navigate(PATHS[key])}
         onAddClick={() => console.log("항목 추가")}
         user={user}
-        onLogout={() => { logout(); navigate("/"); }}
+        onLogout={async () => { await logout(); queryClient.clear(); try { window.dispatchEvent(new Event("gk-auth-change")); } catch {} navigate("/"); }}
       />
 
       <div ref={scrollRef} className="body_content__page">

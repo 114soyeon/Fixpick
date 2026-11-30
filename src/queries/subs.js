@@ -38,7 +38,8 @@ export const useDeleteSub = () => {
 // 내 고정지출 목록 리스트
 export const useMySub = () => {
   const userId = useAuthStore((state) => state.user?.id);
-  return useQuery({ queryKey: [subs, userId], queryFn: () => getMySubs() });
+  // 로그인하지 않은 동안에는 아예 조회하지 않아요 (로그아웃 직후 잔상 방지)
+  return useQuery({ queryKey: [subs, userId], queryFn: () => getMySubs(), enabled: !!userId });
 };
 
 // 결제일 알림 전체 켜기/끄기

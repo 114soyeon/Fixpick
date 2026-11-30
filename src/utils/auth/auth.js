@@ -1,5 +1,4 @@
 import { useAuthStore } from "@/store/authStore";
-import { signOut } from "@/api/auth";
 import { supabase } from "@/lib/supabase";
 
 // 로그인 정보를 저장하는 도구 : Supabase (store/authStore.js)
@@ -103,7 +102,7 @@ export function login({ email, password, keep = true }) {
 // 로그아웃
 export async function logout() {
   try {
-    await signOut(); // Supabase 요청은 api/auth.js
+    await useAuthStore.getState().signOut(); // store가 Supabase 요청까지 처리해요
   } catch {
     /* 네트워크가 안 돼도 로컬 세션은 정리돼요 */
   }
