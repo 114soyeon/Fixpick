@@ -209,8 +209,7 @@ src
   </tr>
 </table>
 
-<details>
-<summary>📸 1. 외부 서비스 연동 — 이메일 인증 · 소셜 로그인 · 비밀번호 재설정</summary>
+**📸 해결 결과 화면 & 핵심 코드**
 
 <img src="docs/troubleshooting/signup.png" alt="회원가입 화면" width="55%" />
 
@@ -232,8 +231,6 @@ await transporter.sendMail({
     <p>3분 안에 입력해 주세요.</p>`,
 });
 ```
-
-</details>
 
 ### 2. Mock 데이터 제거 및 실제 서버 데이터 연동
 
@@ -280,8 +277,7 @@ await transporter.sendMail({
   </tr>
 </table>
 
-<details>
-<summary>📸 2. Mock 데이터 제거 및 실제 서버 데이터 연동</summary>
+**📸 해결 결과 화면 & 핵심 코드**
 
 <img src="docs/troubleshooting/dashboard_logout.png" alt="로그아웃 후 대시보드 — 이전 사용자 데이터 없음" width="55%" />
 
@@ -300,5 +296,3 @@ useEffect(() => {
   if (wasLoggedIn) queryClient.clear();
 }, [user?.id, queryClient]);
 ```
-
-</details>
